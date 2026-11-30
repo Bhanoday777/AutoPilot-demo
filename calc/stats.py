@@ -15,5 +15,8 @@ def median(values: list[float]) -> float:
     if not values:
         raise ValueError("median() of empty list")
     ordered = sorted(values)
-    mid = len(ordered) // 2
-    return ordered[mid]
+    n = len(ordered)
+    mid = n // 2
+    if n % 2 == 1:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / 2
